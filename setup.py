@@ -14,7 +14,9 @@ setup(
         'bcrypt >= 4.0.1',
         'pyjwt >= 2.4.0',
         'pydantic-settings >= 2.0.0',
-        'sentry-sdk >= 2.22.0',
+        # 3.x drops sentry_sdk.scrubber, which sign.log builds the
+        # credential-scrubbing EventScrubber from.
+        'sentry-sdk >= 2.22.0, < 3',
         'psycopg2-binary >= 2.9.3',
         'alembic >= 1.13.1',
         'PyYAML >= 6.0',
