@@ -3,7 +3,9 @@ from setuptools import find_packages, setup
 setup(
     name='sign',
     version='0.1.0',
-    packages=find_packages(include=['sign']),
+    # 'sign' alone matches only the top-level package, so an installed
+    # sign-file-rpm-signer could not import sign.kms.
+    packages=find_packages(include=['sign', 'sign.*']),
     install_requires=[
         'python-gnupg >= 0.5.6',
         'plumbum >= 1.10.0',
